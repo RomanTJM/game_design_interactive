@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTicTacToe | Premium Mini-Game</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser-arcade-physics.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-wrapper">
+        <header id="top-bar" class="glass-panel">
+            <div id="mode-panel" class="glass-panel">
+                <div class="setting-group">
+                    <span class="label">MODE:</span>
+                    <div class="toggle-group">
+                        <button class="mode-btn active" data-mode="1p">1P vs BOT</button>
+                        <button class="mode-btn" data-mode="2p">2P LOCAL</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <span class="label">YOUR SYMBOL:</span>
+                    <div class="toggle-group">
+                        <button class="symbol-btn active" data-symbol="X">X SYMBOL</button>
+                        <button class="symbol-btn" data-symbol="O">O SYMBOL</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stats-panel" class="glass-panel">
+                <div class="stat-item">
+                    <span class="label">CREDITS:</span>
+                    <span id="currency-count" class="value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">WINS:</span>
+                    <span id="win-count" class="value">0</span>
+                </div>
+                <button id="reset-stats-btn" title="Reset all progress">✕</button>
+            </div>
+
+            <input type="checkbox" id="menu-checkbox" class="menu-checkbox">
+            <label for="menu-checkbox" class="burger-btn" aria-label="Toggle game modes">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+        </header>
+
+        <div id="mobile-menu" class="glass-panel">
+            <div class="setting-group">
+                <span class="label">MODE:</span>
+                <div class="toggle-group">
+                    <button class="mode-btn active" data-mode="1p">1P vs BOT</button>
+                    <button class="mode-btn" data-mode="2p">2P LOCAL</button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <span class="label">YOUR SYMBOL:</span>
+                <div class="toggle-group">
+                    <button class="symbol-btn active" data-symbol="X">X SYMBOL</button>
+                    <button class="symbol-btn" data-symbol="O">O SYMBOL</button>
+                </div>
+            </div>
+        </div>
+
+        <main id="game-area">
+            <div id="game-container"></div>
+        </main>
+        
+        <!-- Overlays -->
+        <div id="notification-overlay" class="hidden">
+            <div class="notification-content glass-panel">
+                <h2 id="noti-title">VICTORY!</h2>
+                <p id="noti-msg">You've earned a reward.</p>
+                <div id="loot-box" class="loot-box-animation"></div>
+                <div id="reward-details" class="hidden">
+                    <span id="reward-rarity" class="rarity-tag">RARE</span>
+                    <span id="reward-amount">+50 Credits</span>
+                </div>
+                <button id="next-btn" class="cyber-button">NEXT ROUND</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js" type="module"></script>
+</body>
+</html>
